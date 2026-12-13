@@ -110,6 +110,8 @@ def main() -> int:
         raise SystemExit("entry is whitespace-only")
     if "\n" in line or "\r" in line:
         raise SystemExit("entry is not one line")
+    if line != line.strip():
+        raise SystemExit("entry has leading or trailing whitespace")
     line.encode("utf-8")
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
